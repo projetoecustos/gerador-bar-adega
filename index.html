@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador Bar Adega com Espelho Organico | 2026</title>
+<style>
+  :root {
+    --bg: #10151d;
+    --bg-2: #1b2430;
+    --surface: #ffffff;
+    --soft: #f6f3ee;
+    --line: #e4ded4;
+    --text: #1e2933;
+    --muted: #667085;
+    --gold: #c69b4a;
+    --gold-2: #f2d28d;
+    --green: #158f6f;
+    --ink: #111827;
+    --shadow: 0 28px 80px rgba(0, 0, 0, .32);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    padding: 16px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 14% 0%, rgba(198, 155, 74, .2), transparent 28%),
+      linear-gradient(135deg, #10151d 0%, #263241 100%);
+  }
+
+  button, input, select { font-family: inherit; }
+
+  .app {
+    width: min(1640px, 100%);
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 28px;
+    color: #fff;
+    background: linear-gradient(135deg, #0c1118, #1f2937);
+  }
+
+  .topbar h1 {
+    font-size: clamp(18px, 2.2vw, 27px);
+    line-height: 1.12;
+    font-weight: 900;
+  }
+
+  .topbar p {
+    margin-top: 5px;
+    color: #d7dde7;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    color: #17120a;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    white-space: nowrap;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    min-height: 860px;
+  }
+
+  aside {
+    padding: 20px;
+    background: #faf8f4;
+    border-right: 1px solid var(--line);
+  }
+
+  main { padding: 22px; background: #fff; }
+
+  .panel {
+    padding: 15px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .panel + .panel { margin-top: 12px; }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee8df;
+  }
+
+  .panel-title h2 {
+    font-size: 12px;
+    color: #111827;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-weight: 900;
+  }
+
+  .panel-title span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .field { margin-bottom: 12px; }
+
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .field label strong { color: var(--gold); }
+
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border-radius: 999px;
+    background: #e7dfd3;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    appearance: none;
+    cursor: pointer;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 4px 12px rgba(198, 155, 74, .4);
+  }
+
+  select, input[type="number"] {
+    width: 100%;
+    padding: 8px 9px;
+    color: #172033;
+    border: 1px solid #d8cdbd;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 7px;
+    cursor: pointer;
+    color: #334155;
+    border: 1px solid #ddd3c4;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 850;
+    text-align: center;
+  }
+
+  .chip.active {
+    color: #17120a;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 155, 74, .18);
+  }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .swatch {
+    width: 31px;
+    height: 31px;
+    cursor: pointer;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+
+  .swatch.active { outline: 3px solid var(--gold); transform: scale(1.08); }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 28px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .toggle input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--gold);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .btn {
+    min-height: 42px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .btn.primary { color: #17120a; background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+  .btn.dark { color: #fff; background: #1f2937; }
+
+  .preview-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 620px;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.76), rgba(255,255,255,.96)),
+      linear-gradient(90deg, #eee7dc 0 1px, transparent 1px 100%),
+      linear-gradient(0deg, #eee7dc 0 1px, transparent 1px 100%);
+    background-size: auto, 64px 64px, 64px 64px;
+    border: 1px solid var(--line);
+  }
+
+  svg { width: min(100%, 980px); height: auto; display: block; }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .spec {
+    padding: 10px 11px;
+    border: 1px solid #eadfcd;
+    border-left: 5px solid var(--gold);
+    border-radius: 9px;
+    background: #fffdf9;
+  }
+
+  .spec small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .spec strong {
+    display: block;
+    margin-top: 2px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 950;
+  }
+
+  .prompt-box {
+    padding: 16px;
+    color: #dbe4ef;
+    border-radius: 13px;
+    background: #111827;
+  }
+
+  .prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .prompt-head h3 {
+    color: #f2d28d;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .prompt-text {
+    min-height: 150px;
+    padding: 12px;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: #dbe4ef;
+    border-radius: 9px;
+    background: rgba(255,255,255,.07);
+    font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    padding: 10px 15px;
+    color: #fff;
+    border-radius: 9px;
+    background: #15803d;
+    box-shadow: 0 16px 36px rgba(21, 128, 61, .28);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: .22s ease;
+    font-size: 12px;
+    font-weight: 850;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .toggle-controls-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 9px;
+    background: rgba(255,255,255,.08);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 980px) {
+    body { padding: 8px; }
+    .workspace { grid-template-columns: 1fr; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .badge { white-space: normal; }
+    .preview-wrap { min-height: 360px; }
+    .toggle-controls-btn { display: flex; }
+    aside.collapsed { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .chips { grid-template-columns: repeat(2, 1fr); }
+    .chip { min-height: 52px; font-size: 11px; }
+    .swatch { width: 38px; height: 38px; }
+    .actions { grid-template-columns: 1fr; }
+    input[type="range"] { height: 8px; }
+    input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; }
+    .field label { font-size: 12px; }
+    select, input[type="number"] { padding: 10px 9px; font-size: 13px; }
+    .panel-title h2 { font-size: 13px; }
+    .toggle { min-height: 40px; font-size: 13px; }
+    .toggle input { width: 20px; height: 20px; }
+    .prompt-text { font-size: 12px; }
+    .spec strong { font-size: 15px; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .app { box-shadow: none; border-radius: 0; }
+    aside, .topbar, .prompt-box, .actions { display: none; }
+    .workspace { display: block; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>Gerador de Bar Adega com Espelho Organico</h1>
+      <p>Modelo inspirado na foto: espelho lateral, pedra natural, ripado amadeirado, cristaleira preta e LED quente.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="badge">@projetoecustos</div>
+      <button class="toggle-controls-btn" id="toggleControls" onclick="toggleAside()">⚙ Controles</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside>
+      <section class="panel">
+        <div class="panel-title"><h2>1. Modelo</h2><span>composicao</span></div>
+        <div class="chips" id="modelChips"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><h2>2. Medidas livres</h2><span>cm</span></div>
+        <div class="field">
+          <label>Largura total <strong id="totalWidthVal">260 cm</strong></label>
+          <input id="totalWidth" type="range" min="160" max="520" step="5" value="260">
+        </div>
+        <div class="field">
+          <label>Altura total <strong id="totalHeightVal">250 cm</strong></label>
+          <input id="totalHeight" type="range" min="180" max="320" step="5" value="250">
+        </div>
+        <div class="field">
+          <label>Profundidade <strong id="depthVal">42 cm</strong></label>
+          <input id="depth" type="range" min="28" max="70" step="1" value="42">
+        </div>
+        <div class="field">
+          <label>Altura do buffet/base <strong id="baseHeightVal">78 cm</strong></label>
+          <input id="baseHeight" type="range" min="55" max="110" step="1" value="78">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Largura espelho <strong id="mirrorWidthVal">92 cm</strong></label>
+            <input id="mirrorWidth" type="range" min="45" max="180" step="1" value="92">
+          </div>
+          <div class="field">
+            <label>Largura cristaleira <strong id="towerWidthVal">82 cm</strong></label>
+            <input id="towerWidth" type="range" min="45" max="150" step="1" value="82">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><h2>3. Modulos</h2><span>ajustes</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Faixa pedra <strong id="stoneWidthVal">46 cm</strong></label>
+            <input id="stoneWidth" type="range" min="25" max="90" step="1" value="46">
+          </div>
+          <div class="field">
+            <label>Niveis garrafas <strong id="wineLevelsVal">6</strong></label>
+            <input id="wineLevels" type="range" min="3" max="9" step="1" value="6">
+          </div>
+          <div class="field">
+            <label>Prateleiras vidro <strong id="glassShelvesVal">5</strong></label>
+            <input id="glassShelves" type="range" min="2" max="8" step="1" value="5">
+          </div>
+          <div class="field">
+            <label>Portas inferiores <strong id="lowerDoorsVal">2</strong></label>
+            <input id="lowerDoors" type="range" min="0" max="4" step="1" value="2">
+          </div>
+        </div>
+        <div class="field">
+          <label>Modelo da cristaleira</label>
+          <select id="crystalModel">
+            <option value="porta unica vidro preto">Porta unica vidro preto</option>
+            <option value="duas portas verticais">Duas portas verticais</option>
+            <option value="porta com arco superior">Porta com arco superior</option>
+            <option value="vidro canelado bronze">Vidro canelado bronze</option>
+            <option value="aberta sem porta">Aberta sem porta</option>
+            <option value="moldura fina minimalista">Moldura fina minimalista</option>
+          </select>
+        </div>
+        <label class="toggle"><input id="hasOrganicMirror" type="checkbox" checked> Espelho organico grande</label>
+        <label class="toggle"><input id="hasStone" type="checkbox" checked> Revestimento em pedra natural</label>
+        <label class="toggle"><input id="hasWineRack" type="checkbox" checked> Suporte lateral para garrafas</label>
+        <label class="toggle"><input id="hasGlassTower" type="checkbox" checked> Cristaleira com porta de vidro preta</label>
+        <label class="toggle"><input id="towerToFloor" type="checkbox" checked> Cristaleira descendo ate o chao</label>
+        <label class="toggle"><input id="hasLed" type="checkbox" checked> Fitas LED internas e inferiores</label>
+        <label class="toggle"><input id="hasOpenNiche" type="checkbox" checked> Nicho inferior iluminado</label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><h2>4. Materiais</h2><span>acabamento</span></div>
+        <div class="field">
+          <label>Madeira / MDF</label>
+          <div class="swatches" id="woodSwatches"></div>
+        </div>
+        <div class="field">
+          <label>Pedra / painel</label>
+          <div class="swatches" id="stoneSwatches"></div>
+        </div>
+        <div class="field">
+          <label>Metal / esquadria</label>
+          <div class="swatches" id="metalSwatches"></div>
+        </div>
+        <div class="field">
+          <label>Cor do LED</label>
+          <select id="ledTone">
+            <option value="2700K quente dourado">2700K quente dourado</option>
+            <option value="3000K branco quente">3000K branco quente</option>
+            <option value="4000K neutro">4000K neutro</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="copyPrompt()">Copiar prompt</button>
+          <button class="btn dark" onclick="window.print()">Imprimir ficha</button>
+          <button class="btn primary" onclick="downloadProject()">Baixar projeto</button>
+          <button class="btn dark" onclick="downloadSVG()">Baixar desenho</button>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="preview-wrap">
+        <svg id="drawing" viewBox="0 0 980 640" role="img" aria-label="Desenho parametrico do movel"></svg>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <section class="prompt-box">
+        <div class="prompt-head">
+          <h3>Prompt IA + especificacao para marcenaria</h3>
+          <button class="btn primary" style="max-width:170px;min-height:34px" onclick="copyPrompt()">Copiar</button>
+        </div>
+        <div class="prompt-text" id="promptText"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast">Prompt copiado.</div>
+
+<script>
+const models = [
+  { id: "referencia", name: "Igual a foto", hint: "espelho + pedra + cristaleira" },
+  { id: "compacto", name: "Compacto", hint: "menos largura" },
+  { id: "luxo", name: "Luxo alto", hint: "mais vidro e LED" },
+  { id: "sem-espelho", name: "Sem espelho", hint: "bar linear" },
+  { id: "adega-maior", name: "Adega maior", hint: "mais garrafas" },
+  { id: "painel-cheio", name: "Painel cheio", hint: "parede continua" }
+];
+
+const woods = [
+  { name: "Freijo natural", hex: "#b77a38", grain: "#8f5b28" },
+  { name: "Carvalho mel", hex: "#c9924c", grain: "#9d6832" },
+  { name: "Nogueira", hex: "#7a4a28", grain: "#4f2f1e" },
+  { name: "MDF fendi", hex: "#b6a99a", grain: "#897d70" },
+  { name: "Preto amadeirado", hex: "#25211d", grain: "#11100f" }
+];
+
+const stones = [
+  { name: "Pedra canjiquinha clara", hex: "#d6c4a8", line: "#8f7f67" },
+  { name: "Travertino bruto", hex: "#cdb68f", line: "#8f7651" },
+  { name: "Marmore branco veado", hex: "#e8e1d5", line: "#9ca3af" },
+  { name: "Quartzito bege", hex: "#d8c1a1", line: "#a28761" },
+  { name: "Porcelanato cimenticio", hex: "#b7b3aa", line: "#77736d" },
+  { name: "Pedra moledo clara", hex: "#c9b28d", line: "#806f55" },
+  { name: "Sao Tome filete", hex: "#d9c9aa", line: "#99886c" },
+  { name: "Hijau natural", hex: "#8aa895", line: "#4c6f61" },
+  { name: "Marmore nero", hex: "#272727", line: "#777777" },
+  { name: "Onix iluminado", hex: "#e5c891", line: "#b68442" },
+  { name: "Granito preto Sao Gabriel", hex: "#1f2326", line: "#5d6369" },
+  { name: "Marmore calacata dourado", hex: "#eee8dc", line: "#c49a49" }
+];
+
+const metals = [
+  { name: "Preto fosco", hex: "#111827" },
+  { name: "Bronze escuro", hex: "#4a3425" },
+  { name: "Champagne", hex: "#b79b62" },
+  { name: "Inox escovado", hex: "#9ca3af" }
+];
+
+const state = {
+  model: models[0],
+  totalWidth: 260,
+  totalHeight: 250,
+  depth: 42,
+  baseHeight: 78,
+  mirrorWidth: 92,
+  towerWidth: 82,
+  stoneWidth: 46,
+  wineLevels: 6,
+  glassShelves: 5,
+  lowerDoors: 2,
+  hasOrganicMirror: true,
+  hasStone: true,
+  hasWineRack: true,
+  hasGlassTower: true,
+  towerToFloor: true,
+  hasLed: true,
+  hasOpenNiche: true,
+  crystalModel: "porta unica vidro preto",
+  wood: woods[0],
+  stone: stones[0],
+  metal: metals[0],
+  ledTone: "2700K quente dourado"
+};
+
+const $ = (id) => document.getElementById(id);
+
+function clampLayout() {
+  const minTower = 45;
+  const maxTower = Math.max(minTower, state.totalWidth - 80);
+  state.towerWidth = Math.min(state.towerWidth, maxTower);
+  state.mirrorWidth = Math.min(state.mirrorWidth, Math.max(45, state.totalWidth - state.towerWidth - 30));
+  state.stoneWidth = Math.min(state.stoneWidth, Math.max(25, state.totalWidth - state.mirrorWidth - state.towerWidth + 25));
+}
+
+function renderChoices() {
+  $("modelChips").innerHTML = models.map(m => `
+    <button class="chip ${state.model.id === m.id ? "active" : ""}" data-model="${m.id}">
+      ${m.name}<br><span style="font-weight:700;color:#667085">${m.hint}</span>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-model]").forEach(btn => btn.addEventListener("click", () => {
+    applyModel(btn.dataset.model);
+    renderChoices();
+    update();
+  }));
+
+  renderSwatches("woodSwatches", woods, state.wood, "wood");
+  renderSwatches("stoneSwatches", stones, state.stone, "stone");
+  renderSwatches("metalSwatches", metals, state.metal, "metal");
+}
+
+function renderSwatches(target, list, active, key) {
+  $(target).innerHTML = list.map((item, index) => `
+    <button class="swatch ${active.name === item.name ? "active" : ""}" data-${key}="${index}" title="${item.name}" style="background:${item.hex}"></button>
+  `).join("");
+  document.querySelectorAll(`[data-${key}]`).forEach(btn => btn.addEventListener("click", () => {
+    state[key] = list[Number(btn.dataset[key])];
+    renderChoices();
+    update();
+  }));
+}
+
+function applyModel(id) {
+  state.model = models.find(m => m.id === id) || models[0];
+  if (id === "compacto") Object.assign(state, { totalWidth: 190, towerWidth: 62, mirrorWidth: 72, stoneWidth: 36, wineLevels: 4, glassShelves: 3 });
+  if (id === "luxo") Object.assign(state, { totalWidth: 330, totalHeight: 270, towerWidth: 105, mirrorWidth: 120, stoneWidth: 58, wineLevels: 7, glassShelves: 6, crystalModel: "vidro canelado bronze", towerToFloor: true });
+  if (id === "sem-espelho") Object.assign(state, { hasOrganicMirror: false, mirrorWidth: 55, totalWidth: 230, towerWidth: 90, stoneWidth: 62, crystalModel: "moldura fina minimalista" });
+  if (id === "adega-maior") Object.assign(state, { totalWidth: 290, wineLevels: 9, stoneWidth: 62, towerWidth: 75, crystalModel: "aberta sem porta", towerToFloor: false });
+  if (id === "painel-cheio") Object.assign(state, { totalWidth: 310, mirrorWidth: 85, stoneWidth: 82, hasOpenNiche: false, crystalModel: "duas portas verticais" });
+  syncControls();
+}
+
+function pxScale() {
+  const maxW = 850;
+  const maxH = 480;
+  return Math.min(maxW / state.totalWidth, maxH / state.totalHeight);
+}
+
+function woodPattern(x, y, w, h) {
+  let lines = "";
+  for (let i = 0; i < Math.max(5, w / 18); i++) {
+    const lx = x + 8 + i * 18;
+    lines += `<path d="M ${lx} ${y + 4} C ${lx - 7} ${y + h * .32}, ${lx + 10} ${y + h * .58}, ${lx - 2} ${y + h - 6}" fill="none" stroke="${state.wood.grain}" stroke-width="1" opacity=".35"/>`;
+  }
+  return lines;
+}
+
+function stonePattern(x, y, w, h) {
+  let pieces = "";
+  const rows = 6;
+  for (let r = 0; r < rows; r++) {
+    const rh = h / rows;
+    const cy = y + r * rh;
+    const cols = 2 + (r % 2);
+    for (let c = 0; c < cols; c++) {
+      const cw = w / cols;
+      const cx = x + c * cw;
+      const pad = 3;
+      pieces += `<path d="M ${cx + pad + (r % 2) * 4} ${cy + pad} L ${cx + cw - pad} ${cy + pad + 5} L ${cx + cw - pad - 4} ${cy + rh - pad} L ${cx + pad + 5} ${cy + rh - pad - 3} Z" fill="${state.stone.hex}" stroke="${state.stone.line}" stroke-width="1.2" opacity=".9"/>`;
+    }
+  }
+  return pieces;
+}
+
+function bottle(x, y, angle = 0) {
+  return `<g transform="translate(${x} ${y}) rotate(${angle})">
+    <rect x="-18" y="-5" width="31" height="10" rx="5" fill="#18202c"/>
+    <rect x="12" y="-3" width="14" height="6" rx="2" fill="#111827"/>
+    <circle cx="-20" cy="0" r="5" fill="#5f1619"/>
+    <rect x="-12" y="-2" width="12" height="4" fill="#c7a04b" opacity=".75"/>
+  </g>`;
+}
+
+function glass(x, y, scale = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})" opacity=".82">
+    <path d="M -8 -18 Q 0 -10 8 -18 L 5 0 Q 0 5 -5 0 Z" fill="none" stroke="#eaf6ff" stroke-width="1.6"/>
+    <line x1="0" y1="2" x2="0" y2="18" stroke="#eaf6ff" stroke-width="1.4"/>
+    <line x1="-8" y1="18" x2="8" y2="18" stroke="#eaf6ff" stroke-width="1.4"/>
+  </g>`;
+}
+
+function buildDrawing() {
+  clampLayout();
+  const s = pxScale();
+  const drawW = state.totalWidth * s;
+  const drawH = state.totalHeight * s;
+  const ox = (980 - drawW) / 2;
+  const oy = 82;
+  const baseH = state.baseHeight * s;
+  const baseY = oy + drawH - baseH;
+  const towerW = state.towerWidth * s;
+  const stoneW = state.stoneWidth * s;
+  const mirrorW = state.mirrorWidth * s;
+  const depthOffset = Math.min(34, state.depth * .55);
+  const towerX = ox + drawW - towerW;
+  const towerY = oy;
+  const towerBottomY = state.towerToFloor ? oy + drawH : baseY - 4;
+  const towerH = towerBottomY - towerY;
+  const stoneX = Math.max(ox + mirrorW - stoneW * .45, towerX - stoneW - 14);
+  const stoneY = oy + 18;
+  const stoneH = drawH - baseH + 34;
+  const led = state.ledTone.includes("4000") ? "#f3f8ff" : state.ledTone.includes("3000") ? "#ffe5a3" : "#ffc95e";
+  const ledOpacity = state.hasLed ? .72 : 0;
+
+  let svg = `
+    <defs>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#111827" flood-opacity=".18"/>
+      </filter>
+      <linearGradient id="glass" x1="0" x2="1">
+        <stop offset="0%" stop-color="#dff4ff" stop-opacity=".22"/>
+        <stop offset="44%" stop-color="#ffffff" stop-opacity=".1"/>
+        <stop offset="100%" stop-color="#7dd3fc" stop-opacity=".2"/>
+      </linearGradient>
+      <radialGradient id="mirrorShine" cx="35%" cy="20%" r="80%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+        <stop offset="52%" stop-color="#dce8ee" stop-opacity=".68"/>
+        <stop offset="100%" stop-color="#9fb0bd" stop-opacity=".54"/>
+      </radialGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <rect x="40" y="${oy + drawH - 4}" width="900" height="72" fill="#ddd6cd" opacity=".45"/>
+    <line x1="40" y1="${oy + drawH + 34}" x2="940" y2="${oy + drawH + 34}" stroke="#c9c1b7"/>
+    <line x1="200" y1="${oy + drawH - 4}" x2="240" y2="${oy + drawH + 68}" stroke="#c9c1b7"/>
+    <line x1="620" y1="${oy + drawH - 4}" x2="590" y2="${oy + drawH + 68}" stroke="#c9c1b7"/>
+  `;
+
+  if (state.hasOrganicMirror) {
+    const mx = ox + 8;
+    const my = oy + 28;
+    const mh = drawH - 42;
+    svg += `
+      <path d="M ${mx + mirrorW * .62} ${my}
+        C ${mx + mirrorW * .1} ${my - 12}, ${mx - 10} ${my + mh * .22}, ${mx + 22} ${my + mh * .39}
+        C ${mx + 52} ${my + mh * .56}, ${mx - 3} ${my + mh * .75}, ${mx + 45} ${my + mh}
+        C ${mx + mirrorW * .88} ${my + mh + 10}, ${mx + mirrorW + 22} ${my + mh * .7}, ${mx + mirrorW * .88} ${my + mh * .48}
+        C ${mx + mirrorW * .75} ${my + mh * .28}, ${mx + mirrorW + 8} ${my + mh * .08}, ${mx + mirrorW * .62} ${my} Z"
+        fill="url(#mirrorShine)" stroke="${state.metal.hex}" stroke-width="4" filter="url(#shadow)"/>
+      <path d="M ${mx + mirrorW * .2} ${my + 36} C ${mx + mirrorW * .54} ${my + 20}, ${mx + mirrorW * .78} ${my + 78}, ${mx + mirrorW * .47} ${my + 118}" fill="none" stroke="#fff" stroke-width="2" opacity=".44"/>
+    `;
+  }
+
+  if (state.hasStone) {
+    svg += `<g filter="url(#shadow)">${stonePattern(stoneX, stoneY, stoneW, stoneH)}</g>`;
+  }
+
+  const baseX = ox;
+  svg += `
+    <g filter="url(#shadow)">
+      <rect x="${baseX}" y="${baseY}" width="${drawW}" height="${baseH}" fill="${state.wood.hex}" rx="3"/>
+      <rect x="${baseX}" y="${baseY}" width="${drawW}" height="12" fill="#73461f" opacity=".2"/>
+      ${woodPattern(baseX, baseY, drawW, baseH)}
+      <rect x="${baseX}" y="${baseY - 7}" width="${drawW}" height="10" fill="${state.wood.hex}" stroke="#7b522d" stroke-width="1"/>
+    </g>
+  `;
+
+  if (state.hasOpenNiche) {
+    const nicheW = Math.min(drawW * .24, 118);
+    const nicheX = towerX - nicheW - 10;
+    const nicheY = baseY + baseH * .34;
+    svg += `
+      <rect x="${nicheX}" y="${nicheY}" width="${nicheW}" height="${baseH * .58}" fill="#2a1f17" opacity=".92"/>
+      <rect x="${nicheX + 6}" y="${nicheY + 6}" width="${nicheW - 12}" height="${baseH * .58 - 12}" fill="${led}" opacity="${ledOpacity}" filter="url(#glow)"/>
+      ${woodPattern(nicheX + 9, nicheY + 8, nicheW - 18, baseH * .58 - 16)}
+    `;
+  }
+
+  if (state.lowerDoors > 0) {
+    const available = Math.max(120, drawW - towerW - 20);
+    const doorW = available / state.lowerDoors;
+    for (let i = 1; i < state.lowerDoors; i++) {
+      const x = baseX + i * doorW;
+      svg += `<line x1="${x}" y1="${baseY + 8}" x2="${x}" y2="${baseY + baseH - 8}" stroke="#73461f" stroke-width="1" opacity=".45"/>`;
+    }
+  }
+
+  if (state.hasWineRack) {
+    const rackX = stoneX + stoneW * .48;
+    const rackTop = stoneY + 20;
+    const rackBottom = baseY - 16;
+    const levelGap = (rackBottom - rackTop) / Math.max(1, state.wineLevels - 1);
+    svg += `<g>`;
+    svg += `<line x1="${rackX - 7}" y1="${rackTop - 15}" x2="${rackX - 7}" y2="${rackBottom + 14}" stroke="${state.metal.hex}" stroke-width="5" stroke-linecap="round"/>`;
+    svg += `<line x1="${rackX + 58}" y1="${rackTop - 15}" x2="${rackX + 58}" y2="${rackBottom + 14}" stroke="${state.metal.hex}" stroke-width="5" stroke-linecap="round"/>`;
+    for (let i = 0; i < state.wineLevels; i++) {
+      const y = rackTop + i * levelGap;
+      svg += `<line x1="${rackX - 22}" y1="${y}" x2="${rackX + 75}" y2="${y}" stroke="${state.metal.hex}" stroke-width="4" stroke-linecap="round"/>`;
+      svg += bottle(rackX + 24, y - 9, -4 + (i % 2) * 7);
+    }
+    svg += `</g>`;
+  }
+
+  if (state.hasGlassTower) {
+    const doorGap = 8;
+    const hasLowerGlass = state.towerToFloor && state.crystalModel !== "aberta sem porta";
+    const upperH = state.towerToFloor ? drawH - baseH - 8 : towerH - 20;
+    const lowerH = Math.max(0, baseH - 6);
+    const upperDoorStroke = state.crystalModel === "aberta sem porta" ? "rgba(17,24,39,.28)" : state.metal.hex;
+    const upperDoorStrokeWidth = state.crystalModel === "moldura fina minimalista" ? 4 : state.crystalModel === "aberta sem porta" ? 2 : 8;
+    const glassFill = state.crystalModel === "vidro canelado bronze" ? "#b7834c" : "url(#glass)";
+    svg += `
+      <g filter="url(#shadow)">
+        <polygon points="${towerX},${towerY} ${towerX + depthOffset},${towerY - depthOffset} ${towerX + towerW + depthOffset},${towerY - depthOffset} ${towerX + towerW},${towerY}" fill="${state.wood.hex}" opacity=".92"/>
+        <polygon points="${towerX + towerW},${towerY} ${towerX + towerW + depthOffset},${towerY - depthOffset} ${towerX + towerW + depthOffset},${towerY + towerH - depthOffset} ${towerX + towerW},${towerY + towerH}" fill="#5f381d" opacity=".72"/>
+        <rect x="${towerX}" y="${towerY}" width="${towerW}" height="${towerH}" fill="${state.wood.hex}" rx="3"/>
+        ${woodPattern(towerX, towerY, towerW, towerH)}
+        <rect x="${towerX + doorGap}" y="${towerY + 12}" width="${towerW - doorGap * 2}" height="${upperH - 18}" fill="${glassFill}" opacity="${state.crystalModel === "vidro canelado bronze" ? ".34" : "1"}" stroke="${upperDoorStroke}" stroke-width="${upperDoorStrokeWidth}" rx="${state.crystalModel === "porta com arco superior" ? 24 : 6}"/>
+        ${hasLowerGlass ? `<rect x="${towerX + doorGap}" y="${baseY + 8}" width="${towerW - doorGap * 2}" height="${lowerH - 14}" fill="url(#glass)" stroke="${state.metal.hex}" stroke-width="8" rx="6"/>` : ""}
+      </g>
+    `;
+
+    if (state.crystalModel === "duas portas verticais") {
+      svg += `<line x1="${towerX + towerW / 2}" y1="${towerY + 18}" x2="${towerX + towerW / 2}" y2="${towerY + upperH - 8}" stroke="${state.metal.hex}" stroke-width="5" opacity=".95"/>`;
+    }
+
+    if (state.crystalModel === "porta com arco superior") {
+      svg += `<path d="M ${towerX + doorGap + 10} ${towerY + 58} Q ${towerX + towerW / 2} ${towerY + 2} ${towerX + towerW - doorGap - 10} ${towerY + 58}" fill="none" stroke="${state.metal.hex}" stroke-width="5"/>`;
+    }
+
+    if (state.crystalModel === "vidro canelado bronze") {
+      for (let i = 0; i < 9; i++) {
+        const gx = towerX + 18 + i * ((towerW - 36) / 8);
+        svg += `<line x1="${gx}" y1="${towerY + 20}" x2="${gx}" y2="${towerY + upperH - 12}" stroke="#f8e7c0" stroke-width="1.5" opacity=".42"/>`;
+      }
+    }
+
+    const shelfTop = towerY + 38;
+    const shelfArea = upperH - 76;
+    for (let i = 1; i <= state.glassShelves; i++) {
+      const y = shelfTop + i * (shelfArea / (state.glassShelves + 1));
+      svg += `<line x1="${towerX + 18}" y1="${y}" x2="${towerX + towerW - 18}" y2="${y}" stroke="#dbeafe" stroke-width="2" opacity=".8"/>`;
+      svg += `<rect x="${towerX + 20}" y="${y - 7}" width="${towerW - 40}" height="5" fill="${led}" opacity="${ledOpacity}" filter="url(#glow)"/>`;
+      svg += glass(towerX + towerW * .32, y - 13, .78) + glass(towerX + towerW * .56, y - 11, .72);
+    }
+    if (hasLowerGlass) {
+      svg += bottle(towerX + towerW * .42, baseY + 42, 88);
+      svg += bottle(towerX + towerW * .63, baseY + 42, 88);
+    }
+  }
+
+  if (state.hasLed) {
+    svg += `
+      <rect x="${towerX + 12}" y="${towerY + 16}" width="${towerW - 24}" height="8" fill="${led}" opacity=".65" filter="url(#glow)"/>
+      <rect x="${baseX + 10}" y="${baseY + baseH - 9}" width="${drawW - 20}" height="7" fill="${led}" opacity=".58" filter="url(#glow)"/>
+      <rect x="${stoneX - 6}" y="${stoneY + 10}" width="7" height="${stoneH - 18}" fill="${led}" opacity=".42" filter="url(#glow)"/>
+    `;
+  }
+
+  svg += `
+    <line x1="${ox}" y1="${oy - 38}" x2="${ox + drawW}" y2="${oy - 38}" stroke="#c69b4a" stroke-width="2"/>
+    <text x="${ox + drawW / 2}" y="${oy - 48}" text-anchor="middle" fill="#111827" font-size="13" font-weight="900">${state.totalWidth} cm</text>
+    <line x1="${ox + drawW + 34}" y1="${oy}" x2="${ox + drawW + 34}" y2="${oy + drawH}" stroke="#c69b4a" stroke-width="2"/>
+    <text x="${ox + drawW + 48}" y="${oy + drawH / 2}" transform="rotate(90 ${ox + drawW + 48} ${oy + drawH / 2})" text-anchor="middle" fill="#111827" font-size="13" font-weight="900">${state.totalHeight} cm</text>
+    <text x="490" y="608" text-anchor="middle" fill="#111827" font-size="12" font-weight="900">${state.model.name} | ${state.totalWidth} x ${state.totalHeight} x ${state.depth} cm | ${state.wood.name} | ${state.stone.name}</text>
+  `;
+
+  return svg;
+}
+
+function buildSummary() {
+  const openArea = Math.max(0, state.totalWidth - state.mirrorWidth - state.towerWidth);
+  const items = [
+    ["Largura total", `${state.totalWidth} cm`],
+    ["Altura total", `${state.totalHeight} cm`],
+    ["Profundidade", `${state.depth} cm`],
+    ["Base/buffet", `${state.baseHeight} cm alt.`],
+    ["Espelho", state.hasOrganicMirror ? `${state.mirrorWidth} cm` : "sem espelho"],
+    ["Cristaleira", state.hasGlassTower ? `${state.towerWidth} cm` : "sem cristaleira"],
+    ["Modelo vidro", state.hasGlassTower ? state.crystalModel : "sem cristaleira"],
+    ["Ate o chao", state.hasGlassTower ? (state.towerToFloor ? "sim" : "nao") : "nao"],
+    ["Pedra", state.hasStone ? `${state.stoneWidth} cm` : "sem pedra"],
+    ["Area central", `${Math.round(openArea)} cm`],
+    ["Garrafeiro", state.hasWineRack ? `${state.wineLevels} niveis` : "sem garrafeiro"],
+    ["LED", state.hasLed ? state.ledTone : "sem LED"]
+  ];
+  $("summary").innerHTML = items.map(([label, value]) => `<div class="spec"><small>${label}</small><strong>${value}</strong></div>`).join("");
+}
+
+function buildPrompt() {
+  return `Render fotorrealista de um bar adega residencial moderno de luxo, inspirado em movel brasileiro sob medida com espelho organico grande lateral, revestimento vertical em pedra natural, suporte preto para garrafas na frente da pedra, cristaleira ${state.towerToFloor ? "descendo ate o chao" : "superior apoiada sobre o buffet"} em MDF amadeirado, modelo ${state.crystalModel}, moldura ${state.metal.name.toLowerCase()}, prateleiras de vidro com tacas e copos, buffet/base suspenso em madeira, nicho inferior iluminado, fitas LED ${state.ledTone}, ambiente sofisticado de sala de jantar ou living.
+
+Medidas exatas do projeto:
+- Largura total: ${state.totalWidth} cm
+- Altura total: ${state.totalHeight} cm
+- Profundidade: ${state.depth} cm
+- Base/buffet: ${state.baseHeight} cm de altura
+- Espelho organico: ${state.hasOrganicMirror ? state.mirrorWidth + " cm de largura" : "nao incluir"}
+- Faixa de pedra: ${state.hasStone ? state.stoneWidth + " cm de largura, acabamento " + state.stone.name : "nao incluir"}
+- Cristaleira: ${state.hasGlassTower ? state.towerWidth + " cm de largura, " + state.glassShelves + " prateleiras de vidro, modelo " + state.crystalModel : "nao incluir"}
+- Cristaleira ate o chao: ${state.hasGlassTower ? (state.towerToFloor ? "sim, com modulo inferior em vidro" : "nao, termina acima do buffet/base") : "nao incluir"}
+- Garrafeiro lateral: ${state.hasWineRack ? state.wineLevels + " niveis horizontais em metal" : "nao incluir"}
+- Portas inferiores: ${state.lowerDoors}
+- Madeira/MDF: ${state.wood.name}
+- Metal/esquadria: ${state.metal.name}
+- LED: ${state.hasLed ? state.ledTone : "sem iluminacao"}
+
+Visual desejado: marcenaria premium 2026, proporcoes elegantes, vidro refletivo limpo, pedra com textura real, madeira com veios naturais, iluminacao quente, fotografia arquitetonica, ultra detalhado, perspectiva frontal levemente lateral, sem pessoas, sem texto, sem marcas, alta resolucao.`;
+}
+
+function updateLabels() {
+  [
+    ["totalWidth", "totalWidthVal", " cm"],
+    ["totalHeight", "totalHeightVal", " cm"],
+    ["depth", "depthVal", " cm"],
+    ["baseHeight", "baseHeightVal", " cm"],
+    ["mirrorWidth", "mirrorWidthVal", " cm"],
+    ["towerWidth", "towerWidthVal", " cm"],
+    ["stoneWidth", "stoneWidthVal", " cm"],
+    ["wineLevels", "wineLevelsVal", ""],
+    ["glassShelves", "glassShelvesVal", ""],
+    ["lowerDoors", "lowerDoorsVal", ""]
+  ].forEach(([key, id, suffix]) => $(id).textContent = state[key] + suffix);
+}
+
+function syncControls() {
+  Object.keys(state).forEach(key => {
+    const el = $(key);
+    if (!el) return;
+    if (el.type === "checkbox") el.checked = state[key];
+    else el.value = state[key];
+  });
+}
+
+function update() {
+  clampLayout();
+  syncControls();
+  updateLabels();
+  $("drawing").innerHTML = buildDrawing();
+  buildSummary();
+  $("promptText").textContent = buildPrompt();
+}
+
+function setupListeners() {
+  ["totalWidth", "totalHeight", "depth", "baseHeight", "mirrorWidth", "towerWidth", "stoneWidth", "wineLevels", "glassShelves", "lowerDoors"].forEach(id => {
+    $(id).addEventListener("input", e => {
+      state[id] = Number(e.target.value);
+      update();
+    });
+  });
+
+  ["hasOrganicMirror", "hasStone", "hasWineRack", "hasGlassTower", "towerToFloor", "hasLed", "hasOpenNiche"].forEach(id => {
+    $(id).addEventListener("change", e => {
+      state[id] = e.target.checked;
+      update();
+    });
+  });
+
+  $("crystalModel").addEventListener("change", e => {
+    state.crystalModel = e.target.value;
+    update();
+  });
+
+  $("ledTone").addEventListener("change", e => {
+    state.ledTone = e.target.value;
+    update();
+  });
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(buildPrompt()).then(() => {
+    $("toast").classList.add("show");
+    setTimeout(() => $("toast").classList.remove("show"), 1600);
+  });
+}
+
+function downloadBlob(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function buildProjectFile() {
+  const specs = [
+    "GERADOR BAR ADEGA COM ESPELHO ORGANICO",
+    "",
+    `Modelo: ${state.model.name}`,
+    `Largura total: ${state.totalWidth} cm`,
+    `Altura total: ${state.totalHeight} cm`,
+    `Profundidade: ${state.depth} cm`,
+    `Altura base/buffet: ${state.baseHeight} cm`,
+    `Espelho organico: ${state.hasOrganicMirror ? state.mirrorWidth + " cm" : "nao"}`,
+    `Pedra: ${state.hasStone ? state.stone.name + " / " + state.stoneWidth + " cm" : "nao"}`,
+    `Cristaleira: ${state.hasGlassTower ? state.towerWidth + " cm / " + state.crystalModel : "nao"}`,
+    `Cristaleira ate o chao: ${state.towerToFloor ? "sim" : "nao"}`,
+    `Prateleiras de vidro: ${state.glassShelves}`,
+    `Garrafeiro: ${state.hasWineRack ? state.wineLevels + " niveis" : "nao"}`,
+    `Portas inferiores: ${state.lowerDoors}`,
+    `Madeira/MDF: ${state.wood.name}`,
+    `Metal/esquadria: ${state.metal.name}`,
+    `LED: ${state.hasLed ? state.ledTone : "sem LED"}`,
+    "",
+    "PROMPT IA",
+    buildPrompt()
+  ];
+  return specs.join("\n");
+}
+
+function downloadProject() {
+  downloadBlob("projeto_bar_adega_espelho_organico.txt", buildProjectFile(), "text/plain;charset=utf-8");
+}
+
+function downloadSVG() {
+  const svg = $("drawing").outerHTML.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+  downloadBlob("desenho_bar_adega_espelho_organico.svg", svg, "image/svg+xml;charset=utf-8");
+}
+
+function toggleAside() {
+  const aside = document.querySelector("aside");
+  const btn = $("toggleControls");
+  aside.classList.toggle("collapsed");
+  btn.textContent = aside.classList.contains("collapsed") ? "⚙ Controles" : "✕ Fechar";
+}
+
+renderChoices();
+setupListeners();
+update();
+</script>
+</body>
+</html>
