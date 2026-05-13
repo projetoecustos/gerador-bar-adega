@@ -393,10 +393,110 @@
     .workspace { display: block; }
     main { padding: 0; }
   }
+  /* ── Gate de acesso ── */
+  #gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 14% 0%, rgba(198,155,74,.25), transparent 30%),
+      linear-gradient(135deg, #0c1118 0%, #1f2937 100%);
+  }
+
+  #gate.hidden { display: none; }
+
+  .gate-box {
+    width: min(420px, 100%);
+    padding: 40px 36px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 40px 100px rgba(0,0,0,.45);
+    text-align: center;
+  }
+
+  .gate-box h2 {
+    margin-bottom: 6px;
+    font-size: 22px;
+    font-weight: 900;
+    color: #111827;
+  }
+
+  .gate-box p {
+    margin-bottom: 28px;
+    color: #667085;
+    font-size: 13px;
+  }
+
+  .gate-box input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-align: center;
+    border: 2px solid #e4ded4;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .gate-box input[type="password"]:focus { border-color: var(--gold); }
+
+  .gate-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    color: #17120a;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    transition: opacity .2s;
+  }
+
+  .gate-btn:hover { opacity: .88; }
+
+  .gate-error {
+    margin-top: 12px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 20px;
+  }
+
+  .gate-logo {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #17120a;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+  }
 </style>
 </head>
 <body>
-<div class="app">
+
+<!-- Tela de acesso -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="gate-logo">@projetoecustos</div>
+    <h2>Gerador Bar Adega</h2>
+    <p>Digite sua senha de acesso para continuar</p>
+    <input type="password" id="gateInput" placeholder="••••••••" maxlength="20" onkeydown="if(event.key==='Enter') checkGate()">
+    <button class="gate-btn" onclick="checkGate()">Entrar</button>
+    <div class="gate-error" id="gateError"></div>
+  </div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
   <header class="topbar">
     <div>
       <h1>Gerador de Bar Adega com Espelho Organico</h1>
@@ -534,7 +634,35 @@
   </div>
 </div>
 
+</div><!-- /mainApp -->
+
 <div class="toast" id="toast">Prompt copiado.</div>
+
+<script>
+(function() {
+  const SENHA = "15307481";
+  const KEY = "barAdega_ok";
+  if (sessionStorage.getItem(KEY) === "1") {
+    document.getElementById("gate").classList.add("hidden");
+    document.getElementById("mainApp").style.display = "";
+  }
+})();
+
+function checkGate() {
+  const val = document.getElementById("gateInput").value;
+  if (val === "15307481") {
+    sessionStorage.setItem("barAdega_ok", "1");
+    document.getElementById("gate").classList.add("hidden");
+    document.getElementById("mainApp").style.display = "";
+    renderChoices(); setupListeners(); update();
+  } else {
+    const err = document.getElementById("gateError");
+    err.textContent = "Senha incorreta. Tente novamente.";
+    document.getElementById("gateInput").value = "";
+    setTimeout(() => err.textContent = "", 3000);
+  }
+}
+</script>
 
 <script>
 const models = [
@@ -1041,9 +1169,11 @@ function toggleAside() {
   btn.textContent = aside.classList.contains("collapsed") ? "⚙ Controles" : "✕ Fechar";
 }
 
-renderChoices();
-setupListeners();
-update();
+if (sessionStorage.getItem("barAdega_ok") === "1") {
+  renderChoices();
+  setupListeners();
+  update();
+}
 </script>
 </body>
 </html>
