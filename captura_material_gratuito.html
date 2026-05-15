@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo Gerador de Ambiente #1 | Cadastro para Acesso</title>
+<style>
+  :root {
+    --bg: #0f1720;
+    --ink: #101828;
+    --text: #243041;
+    --muted: #667085;
+    --surface: #ffffff;
+    --soft: #f4f7f5;
+    --line: #d9e1df;
+    --gold: #c99a45;
+    --gold-2: #f3d79a;
+    --green: #16846a;
+    --blue: #1f5f8b;
+    --red: #b42318;
+    --shadow: 0 28px 80px rgba(15, 23, 32, .24);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2ef;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button, input { font: inherit; }
+
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+      linear-gradient(90deg, rgba(10, 16, 24, .94) 0%, rgba(10, 16, 24, .82) 48%, rgba(10, 16, 24, .36) 100%),
+      url("gerador_bar_adega_espelho_organico_preview.png") center right / cover no-repeat,
+      linear-gradient(135deg, #111827, #233243);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    background: linear-gradient(0deg, #eef2ef, rgba(238, 242, 239, 0));
+    pointer-events: none;
+  }
+
+  .topbar {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px min(6vw, 72px);
+    color: #fff;
+    background: rgba(8, 13, 20, .62);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .brand {
+    font-size: 14px;
+    font-weight: 950;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .topbar a {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    color: #17120a;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    font-size: 13px;
+    font-weight: 950;
+  }
+
+  .hero-inner {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 116px 0 74px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, .72fr);
+    gap: clamp(28px, 5vw, 68px);
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 999px;
+    color: #f3d79a;
+    background: rgba(255,255,255,.08);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 780px;
+    margin-top: 20px;
+    color: #fff;
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: .98;
+    font-weight: 950;
+    letter-spacing: 0;
+  }
+
+  .subtitle {
+    max-width: 670px;
+    margin-top: 22px;
+    color: #e8eef4;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  .proof-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .proof {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: #edf6f3;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    font-size: 13px;
+    font-weight: 850;
+  }
+
+  .capture {
+    color: var(--ink);
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(255,255,255,.48);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .capture-head {
+    padding: 24px 24px 18px;
+    background: linear-gradient(135deg, #ffffff, #f8fbfa);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .capture-head h2 {
+    font-size: 24px;
+    line-height: 1.16;
+    color: var(--ink);
+  }
+
+  .capture-head p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 650;
+  }
+
+  form {
+    display: grid;
+    gap: 15px;
+    padding: 22px 24px 24px;
+  }
+
+  label {
+    display: grid;
+    gap: 7px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 850;
+  }
+
+  input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid #ccd6d3;
+    border-radius: 7px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+
+  input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(22, 132, 106, .12);
+  }
+
+  .helper {
+    margin-top: -6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .error {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: var(--red);
+    background: #fff1f0;
+    border: 1px solid #f4c7c3;
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  .error.is-visible { display: block; }
+
+  .submit {
+    min-height: 54px;
+    border: 0;
+    border-radius: 7px;
+    color: #17120a;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 950;
+    box-shadow: 0 16px 34px rgba(201, 154, 69, .26);
+  }
+
+  .privacy {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .access-box {
+    display: none;
+    gap: 13px;
+    padding: 18px 24px 24px;
+    background: #edf7f4;
+    border-top: 1px solid #cce4dc;
+  }
+
+  .access-box.is-visible { display: grid; }
+
+  .access-title {
+    color: #075f4a;
+    font-size: 17px;
+    font-weight: 950;
+  }
+
+  .access-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .credential {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid #c5ddd6;
+    border-radius: 7px;
+    background: #fff;
+  }
+
+  .credential small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 850;
+    text-transform: uppercase;
+  }
+
+  .credential strong {
+    color: var(--ink);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .access-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 15px;
+    color: #fff;
+    border-radius: 7px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    font-weight: 950;
+  }
+
+  .content {
+    width: min(1180px, calc(100% - 32px));
+    margin: -22px auto 0;
+    position: relative;
+    z-index: 4;
+  }
+
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .benefit {
+    min-height: 148px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 18px 38px rgba(15, 23, 32, .08);
+  }
+
+  .benefit span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--green);
+    font-size: 14px;
+    font-weight: 950;
+  }
+
+  .benefit h3 {
+    margin-top: 13px;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .benefit p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: .86fr 1.14fr;
+    gap: 34px;
+    align-items: center;
+    padding: 64px 0 76px;
+  }
+
+  .details img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    box-shadow: 0 22px 50px rgba(15, 23, 32, .16);
+  }
+
+  .details h2 {
+    color: var(--ink);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.05;
+  }
+
+  .details p {
+    margin-top: 16px;
+    color: #4c596b;
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 600;
+  }
+
+  .detail-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .detail-list li {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 10px;
+    align-items: start;
+    color: #344054;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .detail-list b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--blue);
+    font-size: 12px;
+  }
+
+  footer {
+    padding: 24px 16px 32px;
+    color: #5a6777;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner,
+    .details {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(10, 16, 24, .94) 0%, rgba(10, 16, 24, .84) 58%, rgba(10, 16, 24, .42) 100%),
+        url("gerador_bar_adega_espelho_organico_preview.png") center / cover no-repeat,
+        linear-gradient(135deg, #111827, #233243);
+    }
+
+    .benefits { grid-template-columns: 1fr; }
+    .details { padding-top: 44px; }
+  }
+
+  @media (max-width: 560px) {
+    .topbar {
+      padding: 14px 16px;
+    }
+
+    .brand { font-size: 12px; }
+    .topbar a { display: none; }
+
+    .hero-inner {
+      width: min(100% - 24px, 1180px);
+      padding-top: 92px;
+    }
+
+    h1 { font-size: 40px; }
+
+    .capture-head,
+    form,
+    .access-box {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    .content { width: min(100% - 24px, 1180px); }
+    .benefit { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <header class="topbar">
+        <div class="brand">Gerador de ambiente #1</div>
+        <a href="#cadastro">Entrar no grupo</a>
+      </header>
+
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Grupo gratuito no WhatsApp</span>
+          <h1>Participe do grupo Gerador de ambiente #1.</h1>
+          <p class="subtitle">Cadastre seu email e telefone para receber o acesso ao grupo no WhatsApp, o link do Gerador Bar Adega e a senha de entrada.</p>
+          <div class="proof-row" aria-label="Beneficios do grupo">
+            <span class="proof">Grupo no WhatsApp</span>
+            <span class="proof">Gerador Bar Adega</span>
+            <span class="proof">Senha liberada</span>
+          </div>
+        </div>
+
+        <aside class="capture" id="cadastro" aria-label="Formulario de cadastro">
+          <div class="capture-head">
+            <h2>Preencha para entrar no grupo</h2>
+            <p>Use um email ativo e um telefone com DDD. Depois do cadastro, voc&ecirc; recebe o bot&atilde;o para falar com Edmilson Silva no WhatsApp.</p>
+          </div>
+
+          <form id="leadForm" novalidate>
+            <label for="name">
+              Nome
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Seu nome" required>
+            </label>
+
+            <label for="email">
+              Email
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+            </label>
+
+            <label for="phone">
+              Telefone
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required>
+            </label>
+
+            <p class="helper">O telefone precisa ter DDD. Exemplo: (11) 99999-9999.</p>
+            <div class="error" id="formError" role="alert"></div>
+
+            <button class="submit" type="submit">Acesso ao material</button>
+            <p class="privacy">Ao enviar, voc&ecirc; autoriza Edmilson Silva a entrar em contato pelos dados informados. Seus dados ficam registrados neste navegador quando n&atilde;o houver integra&ccedil;&atilde;o externa configurada.</p>
+          </form>
+
+          <div class="access-box" id="accessBox" aria-live="polite">
+            <div class="access-title">Cadastro recebido</div>
+            <div class="access-grid">
+              <div class="credential">
+                <small>Grupo</small>
+                <strong id="groupText">Gerador de ambiente #1</strong>
+              </div>
+              <div class="credential">
+                <small>Senha do gerador</small>
+                <strong id="passwordText">15307481</strong>
+              </div>
+              <div class="credential">
+                <small>Link do gerador</small>
+                <strong id="linkText">https://projetoecustos.github.io/gerador-bar-adega/</strong>
+              </div>
+              <div class="credential">
+                <small>Contato</small>
+                <strong id="contactText">+55 82 99413-8901 - Edmilson Silva</strong>
+              </div>
+            </div>
+            <a class="access-link" id="materialLink" href="#" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content" aria-label="O que voce vai receber no grupo">
+      <div class="benefits">
+        <article class="benefit">
+          <span>1</span>
+          <h3>Convite para o grupo</h3>
+          <p>Depois do cadastro, voc&ecirc; chama Edmilson Silva no WhatsApp para participar do grupo Gerador de ambiente #1.</p>
+        </article>
+        <article class="benefit">
+          <span>2</span>
+          <h3>Gerador Bar Adega</h3>
+          <p>O link do gerador fica dispon&iacute;vel depois do cadastro, junto com a senha necess&aacute;ria para acessar a ferramenta.</p>
+        </article>
+        <article class="benefit">
+          <span>3</span>
+          <h3>Contato para suporte</h3>
+          <p>Com email e telefone cadastrados, fica mais simples receber atualiza&ccedil;&otilde;es, avisos e novos geradores.</p>
+        </article>
+      </div>
+
+      <div class="details">
+        <img src="gerador_bar_adega_espelho_organico_preview.png" alt="Previa visual do Gerador Bar Adega">
+        <div>
+          <h2>Um cadastro simples antes de entrar no grupo.</h2>
+          <p>Esta p&aacute;gina foi feita para cadastrar interessados no grupo Gerador de ambiente #1. Depois do envio, o visitante recebe o contato de WhatsApp, o link do Gerador Bar Adega e a senha de acesso.</p>
+          <ul class="detail-list">
+            <li><b>1</b><span>Valida email e telefone com DDD antes de mostrar o acesso.</span></li>
+            <li><b>2</b><span>Guarda um registro local dos cadastros para teste em p&aacute;gina est&aacute;tica.</span></li>
+            <li><b>3</b><span>Permite configurar endpoint externo, link, senha e contato no script da p&aacute;gina.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Gerador de ambiente #1. Edmilson Silva.
+  </footer>
+
+<script>
+  const CONFIG = {
+    groupName: "Gerador de ambiente #1",
+    generatorLink: "https://projetoecustos.github.io/gerador-bar-adega/",
+    generatorPassword: "15307481",
+    whatsappContact: "+55 82 99413-8901 - Edmilson Silva",
+    whatsappGroupLink: "https://chat.whatsapp.com/LhyGUcOQiNa8XVGRvDc20s",
+    leadEndpoint: ""
+  };
+
+  const form = document.querySelector("#leadForm");
+  const errorBox = document.querySelector("#formError");
+  const accessBox = document.querySelector("#accessBox");
+  const materialLink = document.querySelector("#materialLink");
+  const passwordText = document.querySelector("#passwordText");
+  const linkText = document.querySelector("#linkText");
+  const groupText = document.querySelector("#groupText");
+  const contactText = document.querySelector("#contactText");
+  const phoneInput = document.querySelector("#phone");
+
+  groupText.textContent = CONFIG.groupName;
+  passwordText.textContent = CONFIG.generatorPassword;
+  linkText.textContent = CONFIG.generatorLink;
+  contactText.textContent = CONFIG.whatsappContact;
+  materialLink.href = CONFIG.whatsappGroupLink;
+
+  phoneInput.addEventListener("input", () => {
+    const digits = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+    const ddd = digits.slice(0, 2);
+    const first = digits.length > 10 ? digits.slice(2, 7) : digits.slice(2, 6);
+    const second = digits.length > 10 ? digits.slice(7, 11) : digits.slice(6, 10);
+
+    if (digits.length <= 2) {
+      phoneInput.value = digits ? `(${digits}` : "";
+      return;
+    }
+
+    phoneInput.value = second ? `(${ddd}) ${first}-${second}` : `(${ddd}) ${first}`;
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorBox.classList.remove("is-visible");
+    errorBox.textContent = "";
+
+    const formData = new FormData(form);
+    const lead = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    const phoneDigits = lead.phone.replace(/\D/g, "");
+    const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
+
+    if (!lead.name || !emailIsValid || phoneDigits.length < 10) {
+      errorBox.textContent = "Preencha nome, email valido e telefone com DDD para participar do grupo.";
+      errorBox.classList.add("is-visible");
+      return;
+    }
+
+    try {
+      if (CONFIG.leadEndpoint) {
+        await fetch(CONFIG.leadEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lead)
+        });
+      } else {
+        const savedLeads = JSON.parse(localStorage.getItem("gerador_ambiente_grupo_leads") || "[]");
+        savedLeads.push(lead);
+        localStorage.setItem("gerador_ambiente_grupo_leads", JSON.stringify(savedLeads));
+      }
+
+      form.reset();
+      accessBox.classList.add("is-visible");
+      accessBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      window.open(CONFIG.whatsappGroupLink, "_blank", "noopener");
+    } catch (error) {
+      errorBox.textContent = "Nao foi possivel registrar o cadastro agora. Tente novamente em instantes.";
+      errorBox.classList.add("is-visible");
+    }
+  });
+</script>
+</body>
+</html>
